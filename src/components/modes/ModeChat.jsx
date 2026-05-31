@@ -26,6 +26,17 @@ export default function ModeChat({ mode, title, emoji, subtitle, intro, suggesti
         if (el) el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
     }, [messages, isTyping]);
 
+    // Auto-send a pre-filled prompt set by DidiModes / other entry points.
+    useEffect(() => {
+        let prefill = '';
+        try { prefill = sessionStorage.getItem('askdidi:prefill') || ''; } catch { /* noop */ }
+        if (prefill && prefill.trim()) {
+            try { sessionStorage.removeItem('askdidi:prefill'); } catch { /* noop */ }
+            setTimeout(() => ask(prefill.trim()), 250);
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
+
     const ask = async (text) => {
         const clean = text?.trim();
         if (!clean) return;
@@ -123,14 +134,14 @@ export default function ModeChat({ mode, title, emoji, subtitle, intro, suggesti
                                 className={`flex items-start gap-3 max-w-[85%] ${m.sender === 'user' ? 'ml-auto flex-row-reverse' : ''}`}
                             >
                                 <div className={`w-8 h-8 rounded-full shrink-0 flex items-center justify-center text-xs font-bold shadow-sm ${m.sender === 'user'
-                                        ? 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300'
-                                        : 'bg-pink-100 dark:bg-pink-950 text-pink-700 dark:text-pink-300'
+                                    ? 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300'
+                                    : 'bg-pink-100 dark:bg-pink-950 text-pink-700 dark:text-pink-300'
                                     }`}>
                                     {m.sender === 'user' ? <User className="w-4 h-4" /> : '🌸'}
                                 </div>
                                 <div className={`px-4 py-3 rounded-2xl text-sm leading-relaxed shadow-sm ${m.sender === 'user'
-                                        ? 'bg-gradient-to-r from-pink-500 to-rose-500 text-white rounded-tr-none'
-                                        : 'bg-white dark:bg-pink-950/25 text-slate-800 dark:text-slate-200 rounded-tl-none border border-pink-100/60 dark:border-white/5'
+                                    ? 'bg-gradient-to-r from-pink-500 to-rose-500 text-white rounded-tr-none'
+                                    : 'bg-white dark:bg-pink-950/25 text-slate-800 dark:text-slate-200 rounded-tl-none border border-pink-100/60 dark:border-white/5'
                                     }`}>
                                     {m.sender === 'didi' ? (
                                         <div className="prose prose-sm dark:prose-invert max-w-none prose-p:my-1.5 prose-ul:my-1.5 prose-ol:my-1.5 prose-li:my-0.5 prose-headings:font-display prose-headings:my-2 prose-strong:text-pink-600 dark:prose-strong:text-pink-300">
@@ -193,8 +204,8 @@ export default function ModeChat({ mode, title, emoji, subtitle, intro, suggesti
                             onClick={onMic}
                             disabled={!recorder.isSupported || transcribing}
                             className={`p-3 rounded-xl border transition-all cursor-pointer disabled:opacity-50 ${recorder.isRecording
-                                    ? 'bg-rose-500 text-white border-rose-500 animate-pulse'
-                                    : 'bg-pink-50 dark:bg-white/5 border-pink-200/60 dark:border-white/10 text-pink-500 hover:bg-pink-100'
+                                ? 'bg-rose-500 text-white border-rose-500 animate-pulse'
+                                : 'bg-pink-50 dark:bg-white/5 border-pink-200/60 dark:border-white/10 text-pink-500 hover:bg-pink-100'
                                 }`}
                             title={recorder.isRecording ? 'Stop & send' : 'Record voice'}
                         >

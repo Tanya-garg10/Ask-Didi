@@ -4,6 +4,7 @@ import {
   Target, CheckCircle2, Circle, Flame, TrendingUp, Mic, BookOpen,
   MessageSquare, Star, Plus, ChevronRight, Trophy, Sparkles
 } from 'lucide-react';
+import { navigate } from '../lib/useHashRoute';
 
 const journeyTracks = [
   {
@@ -121,7 +122,11 @@ export default function WeeklyGrowth() {
                 </div>
               </motion.div>
             ))}
-            <button className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl border-2 border-dashed border-purple-200 dark:border-purple-800 text-purple-500 dark:text-purple-400 text-sm font-semibold hover:bg-purple-50 dark:hover:bg-purple-950/20 transition-colors cursor-pointer">
+            <button
+              type="button"
+              onClick={() => navigate('/goals')}
+              className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl border-2 border-dashed border-purple-200 dark:border-purple-800 text-purple-500 dark:text-purple-400 text-sm font-semibold hover:bg-purple-50 dark:hover:bg-purple-950/20 transition-colors cursor-pointer"
+            >
               <Plus className="w-4 h-4" /> Add a New Goal with Didi
             </button>
           </div>
@@ -135,11 +140,10 @@ export default function WeeklyGrowth() {
               {weekDays.map((day, idx) => (
                 <div
                   key={idx}
-                  className={`flex-1 flex flex-col items-center gap-1.5 py-2 rounded-xl text-xs font-bold transition-all ${
-                    completedDays[idx]
-                      ? 'bg-gradient-to-b from-orange-400 to-rose-500 text-white shadow-md shadow-orange-200/40'
-                      : 'bg-orange-50 dark:bg-orange-950/20 text-orange-400 dark:text-orange-600 border border-orange-100 dark:border-orange-900/20'
-                  }`}
+                  className={`flex-1 flex flex-col items-center gap-1.5 py-2 rounded-xl text-xs font-bold transition-all ${completedDays[idx]
+                    ? 'bg-gradient-to-b from-orange-400 to-rose-500 text-white shadow-md shadow-orange-200/40'
+                    : 'bg-orange-50 dark:bg-orange-950/20 text-orange-400 dark:text-orange-600 border border-orange-100 dark:border-orange-900/20'
+                    }`}
                 >
                   <span>{day}</span>
                   {completedDays[idx] && <Flame className="w-3 h-3" />}
@@ -154,11 +158,10 @@ export default function WeeklyGrowth() {
                   initial={{ opacity: 0, x: 20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: idx * 0.08 }}
-                  className={`flex items-center gap-3 p-3.5 rounded-2xl border transition-all ${
-                    habit.done
-                      ? 'bg-emerald-50 dark:bg-emerald-950/20 border-emerald-200/40 dark:border-emerald-800/20'
-                      : 'bg-white/60 dark:bg-white/5 border-slate-100/50 dark:border-white/5'
-                  }`}
+                  className={`flex items-center gap-3 p-3.5 rounded-2xl border transition-all ${habit.done
+                    ? 'bg-emerald-50 dark:bg-emerald-950/20 border-emerald-200/40 dark:border-emerald-800/20'
+                    : 'bg-white/60 dark:bg-white/5 border-slate-100/50 dark:border-white/5'
+                    }`}
                 >
                   <span className="text-xl">{habit.emoji}</span>
                   <p className={`flex-1 text-sm font-medium ${habit.done ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-700 dark:text-slate-200'}`}>
@@ -171,6 +174,14 @@ export default function WeeklyGrowth() {
                 </motion.div>
               ))}
             </div>
+
+            <button
+              type="button"
+              onClick={() => navigate('/checkin')}
+              className="w-full mt-4 flex items-center justify-center gap-2 py-3 rounded-2xl bg-gradient-to-r from-orange-400 to-rose-500 text-white text-sm font-semibold shadow-md hover:opacity-90 cursor-pointer transition-all"
+            >
+              <Flame className="w-4 h-4" /> Start Today's Check-In with Didi
+            </button>
           </div>
         );
 
@@ -188,11 +199,10 @@ export default function WeeklyGrowth() {
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: idx * 0.08 }}
-                className={`flex items-center gap-4 p-4 rounded-2xl border transition-all ${
-                  c.done
-                    ? 'bg-pink-50 dark:bg-pink-950/15 border-pink-200/40 dark:border-pink-800/20'
-                    : 'glass-panel border-pink-100/30 dark:border-white/5'
-                }`}
+                className={`flex items-center gap-4 p-4 rounded-2xl border transition-all ${c.done
+                  ? 'bg-pink-50 dark:bg-pink-950/15 border-pink-200/40 dark:border-pink-800/20'
+                  : 'glass-panel border-pink-100/30 dark:border-white/5'
+                  }`}
               >
                 <span className={`text-xs font-bold px-2.5 py-1 rounded-lg ${c.done ? 'bg-pink-200 dark:bg-pink-900 text-pink-700 dark:text-pink-300' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}`}>
                   {c.day}
@@ -206,6 +216,14 @@ export default function WeeklyGrowth() {
                 }
               </motion.div>
             ))}
+
+            <button
+              type="button"
+              onClick={() => navigate('/chat/confidence')}
+              className="w-full mt-4 flex items-center justify-center gap-2 py-3 rounded-2xl bg-gradient-to-r from-pink-400 to-rose-600 text-white text-sm font-semibold shadow-md hover:opacity-90 cursor-pointer transition-all"
+            >
+              <Sparkles className="w-4 h-4" /> Open Confidence Coach
+            </button>
           </div>
         );
 
@@ -243,7 +261,11 @@ export default function WeeklyGrowth() {
                 </div>
               </motion.div>
             ))}
-            <button className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl bg-gradient-to-r from-teal-400 to-emerald-500 text-white text-sm font-semibold shadow-md hover:opacity-90 cursor-pointer transition-all">
+            <button
+              type="button"
+              onClick={() => navigate('/chat/interview')}
+              className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl bg-gradient-to-r from-teal-400 to-emerald-500 text-white text-sm font-semibold shadow-md hover:opacity-90 cursor-pointer transition-all"
+            >
               <Mic className="w-4 h-4" /> Start Mock Interview with Didi
             </button>
           </div>
@@ -310,11 +332,10 @@ export default function WeeklyGrowth() {
             <button
               key={track.id}
               onClick={() => setActiveTrack(track.id)}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-sm font-semibold transition-all duration-300 cursor-pointer border ${
-                activeTrack === track.id
-                  ? `bg-gradient-to-r ${track.color} text-white shadow-lg border-transparent scale-[1.04]`
-                  : 'glass-panel border-pink-100/40 dark:border-white/5 text-slate-600 dark:text-slate-300 hover:border-purple-200 dark:hover:border-purple-700'
-              }`}
+              className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-sm font-semibold transition-all duration-300 cursor-pointer border ${activeTrack === track.id
+                ? `bg-gradient-to-r ${track.color} text-white shadow-lg border-transparent scale-[1.04]`
+                : 'glass-panel border-pink-100/40 dark:border-white/5 text-slate-600 dark:text-slate-300 hover:border-purple-200 dark:hover:border-purple-700'
+                }`}
             >
               <span className="text-base">{track.emoji}</span>
               <span>{track.label}</span>
@@ -337,12 +358,12 @@ export default function WeeklyGrowth() {
               >
                 {/* Background emoji pattern */}
                 <div className="absolute top-4 right-4 text-7xl opacity-15 select-none">{current.emoji}</div>
-                
+
                 <div className="relative z-10">
                   <div className="text-4xl mb-4">{current.emoji}</div>
                   <h3 className="font-display font-extrabold text-2xl mb-3">{current.label}</h3>
                   <p className="text-white/85 text-base leading-relaxed mb-6">{current.description}</p>
-                  
+
                   <div className="flex items-center gap-2 text-white/70 text-sm">
                     <TrendingUp className="w-4 h-4" />
                     <span>Tracked weekly with Didi</span>
@@ -382,7 +403,7 @@ export default function WeeklyGrowth() {
           className="mt-14 text-center"
         >
           <a
-            href="#demo"
+            href="#didi-hub"
             className="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-purple-500 via-pink-500 to-rose-400 text-white font-semibold rounded-2xl shadow-lg shadow-pink-300/25 hover:shadow-xl hover:shadow-pink-400/35 hover:scale-[1.02] transition-all duration-300"
           >
             <Sparkles className="w-5 h-5" />

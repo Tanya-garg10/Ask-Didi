@@ -3,10 +3,12 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   Briefcase, TrendingUp, Heart, Users, ShieldAlert, Sparkles, ArrowRight, MessageCircle
 } from 'lucide-react';
+import { navigate } from '../lib/useHashRoute';
 
 const modes = [
   {
     id: 'career',
+    routeKey: 'interview', // chat mode key in backend
     emoji: '💼',
     icon: Briefcase,
     label: 'Career Didi',
@@ -23,6 +25,7 @@ const modes = [
   },
   {
     id: 'finance',
+    routeKey: 'money',
     emoji: '💰',
     icon: TrendingUp,
     label: 'Finance Didi',
@@ -39,6 +42,7 @@ const modes = [
   },
   {
     id: 'wellness',
+    routeKey: 'wellness',
     emoji: '🌿',
     icon: Heart,
     label: 'Wellness Didi',
@@ -55,6 +59,7 @@ const modes = [
   },
   {
     id: 'relationships',
+    routeKey: 'default', // general Didi handles relationships
     emoji: '💕',
     icon: Users,
     label: 'Relationship Didi',
@@ -71,6 +76,7 @@ const modes = [
   },
   {
     id: 'safety',
+    routeKey: 'safety',
     emoji: '🛡️',
     icon: ShieldAlert,
     label: 'Safety Didi',
@@ -87,6 +93,12 @@ const modes = [
   }
 ];
 
+// Persist a draft message so the chat page can pre-fill it on open.
+function openChatWith(modeKey, prompt) {
+  try { sessionStorage.setItem('askdidi:prefill', prompt || ''); } catch { /* noop */ }
+  navigate(`/chat/${modeKey}`);
+}
+
 export default function DidiModes() {
   const [activeMode, setActiveMode] = useState('career');
   const current = modes.find(m => m.id === activeMode);
@@ -102,7 +114,7 @@ export default function DidiModes() {
       <div className="absolute bottom-12 right-10 text-3xl opacity-8 -rotate-12 select-none pointer-events-none">✨</div>
 
       <div className="w-[92%] max-w-7xl mx-auto">
-        
+
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <span className="text-xs font-bold tracking-widest text-pink-600 dark:text-pink-300 uppercase bg-pink-100 dark:bg-pink-950/40 px-4 py-1.5 rounded-full border border-pink-200/50 dark:border-pink-800/30">
@@ -127,11 +139,10 @@ export default function DidiModes() {
               <button
                 key={mode.id}
                 onClick={() => setActiveMode(mode.id)}
-                className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-sm font-semibold transition-all duration-300 cursor-pointer border ${
-                  activeMode === mode.id
-                    ? `bg-gradient-to-r ${mode.color} text-white shadow-lg border-transparent scale-[1.04]`
-                    : 'glass-panel border-pink-100/40 dark:border-white/5 text-slate-600 dark:text-slate-300 hover:border-pink-200 dark:hover:border-pink-700'
-                }`}
+                className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-sm font-semibold transition-all duration-300 cursor-pointer border ${activeMode === mode.id
+                  ? `bg-gradient-to-r ${mode.color} text-white shadow-lg border-transparent scale-[1.04]`
+                  : 'glass-panel border-pink-100/40 dark:border-white/5 text-slate-600 dark:text-slate-300 hover:border-pink-200 dark:hover:border-pink-700'
+                  }`}
               >
                 <span className="text-base">{mode.emoji}</span>
                 <span>{mode.label}</span>
@@ -163,7 +174,7 @@ export default function DidiModes() {
                   <div className="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-3xl mb-6 shadow-lg">
                     {current.emoji}
                   </div>
-                  
+
                   <h3 className="font-display font-extrabold text-2xl md:text-3xl mb-2">
                     {current.label}
                   </h3>
@@ -174,14 +185,15 @@ export default function DidiModes() {
                     {current.description}
                   </p>
 
-                  <a
-                    href="#demo"
-                    className="inline-flex items-center gap-2 px-6 py-3 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-2xl text-sm font-bold text-white transition-all duration-200 hover:scale-[1.03] border border-white/30"
+                  <button
+                    type="button"
+                    onClick={() => openChatWith(current.routeKey, '')}
+                    className="inline-flex items-center gap-2 px-6 py-3 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-2xl text-sm font-bold text-white transition-all duration-200 hover:scale-[1.03] border border-white/30 cursor-pointer"
                   >
                     <MessageCircle className="w-4 h-4" />
                     Talk to {current.label}
                     <ArrowRight className="w-4 h-4" />
-                  </a>
+                  </button>
                 </div>
               </div>
             </div>
@@ -197,20 +209,20 @@ export default function DidiModes() {
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {current.prompts.map((prompt, idx) => (
-                    <motion.a
+                    <motion.button
                       key={idx}
-                      href="#demo"
+                      type="button"
+                      onClick={() => openChatWith(current.routeKey, prompt)}
                       initial={{ opacity: 0, x: -10 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: idx * 0.08 }}
-                      className={`group flex items-start gap-3 p-4 rounded-2xl border transition-all duration-200 cursor-pointer hover:scale-[1.02] shadow-sm hover:shadow-md ${
-                        current.lightBadge
-                      } ${current.lightBorder} ${current.darkBadge} dark:border-white/5 ${current.hoverGlow}`}
+                      className={`group flex items-start gap-3 p-4 rounded-2xl border transition-all duration-200 cursor-pointer hover:scale-[1.02] shadow-sm hover:shadow-md text-left ${current.lightBadge
+                        } ${current.lightBorder} ${current.darkBadge} dark:border-white/5 ${current.hoverGlow}`}
                     >
                       <span className="text-lg shrink-0">💬</span>
                       <span className="text-sm font-medium leading-relaxed">{prompt}</span>
                       <ArrowRight className="w-3.5 h-3.5 ml-auto shrink-0 opacity-0 group-hover:opacity-100 transition-opacity" />
-                    </motion.a>
+                    </motion.button>
                   ))}
                 </div>
               </div>
